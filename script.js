@@ -2,13 +2,11 @@ const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 
-// Ładowanie zadań z localStorage
 function loadTodos() {
   const todos = JSON.parse(localStorage.getItem('todos')) || [];
   todos.forEach(todo => addTodoToDOM(todo.text, todo.completed));
 }
 
-// Zapisywanie zadań do localStorage
 function saveTodos() {
   const todos = [];
   document.querySelectorAll('#todo-list li').forEach(li => {
@@ -20,7 +18,6 @@ function saveTodos() {
   localStorage.setItem('todos', JSON.stringify(todos));
 }
 
-// Dodawanie zadania do DOM
 function addTodoToDOM(text, completed = false) {
   const li = document.createElement('li');
   if (completed) li.classList.add('completed');
@@ -44,7 +41,6 @@ function addTodoToDOM(text, completed = false) {
   list.appendChild(li);
 }
 
-// Obsługa formularza
 form.addEventListener('submit', e => {
   e.preventDefault();
   const text = input.value.trim();
@@ -56,5 +52,6 @@ form.addEventListener('submit', e => {
   }
 });
 
-// Inicjalizacja
+
+
 loadTodos();
